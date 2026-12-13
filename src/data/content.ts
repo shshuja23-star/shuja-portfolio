@@ -96,7 +96,7 @@ export const projects: Project[] = [
     description:
       "This site: a 3D scroll experience built with React, Three.js and GSAP, with a lightweight fallback for reduced motion and low-end devices.",
     tags: ["React", "Three.js", "Tailwind"],
-    code: "https://github.com/shshuja23-star/Portfolio",
+    code: "https://github.com/shshuja23-star/shuja-portfolio",
     image: "/projects/portfolio.webp",
   },
 ];
