@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shuja Ur Rehman - Resume</title>
+<meta name="description" content="Resume of Shuja Ur Rehman, Frontend Web Developer (React.js, Tailwind CSS)." />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<script>
+  try {
+    var t = localStorage.getItem("resume-theme");
+    if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+<style>
+  :root {
+    --bg: #0b0c0f; --paper: #12141a; --fg: #eceef2; --muted: #98a0ae; --line: rgba(255,255,255,.1);
+    --accent: #ffb020; --accent-text: #ffb020; --accent-ink: #1a1203; --chip: rgba(255,176,32,.1);
+  }
+  [data-theme="light"] {
+    --bg: #ecebe6; --paper: #fdfcf9; --fg: #17181c; --muted: #5d6471; --line: rgba(0,0,0,.12);
+    --accent: #f59e0b; --accent-text: #b45309; --accent-ink: #1a1203; --chip: rgba(245,158,11,.14);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+    transition: background .3s, color .3s;
+  }
+  .bar {
+    max-width: 860px; margin: 0 auto; padding: 18px 20px 0;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .bar a, .bar button {
+    font: inherit; font-size: 14px; color: var(--muted); background: none; text-decoration: none;
+    border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; cursor: pointer;
+    transition: color .2s, border-color .2s;
+  }
+  .bar a:hover, .bar button:hover { color: var(--fg); border-color: var(--accent); }
+  .bar .primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  .bar .primary:hover { color: var(--accent-ink); filter: brightness(1.05); }
+  .actions { display: flex; gap: 8px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .sheet {
+    max-width: 860px; margin: 18px auto 48px; background: var(--paper);
+    border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+    box-shadow: 0 30px 80px -40px rgba(0,0,0,.6);
+    transition: background .3s;
+  }
+  .top { padding: 44px 48px 32px; border-top: 5px solid var(--accent); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+  .photo { flex: none; width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); padding: 4px; background: var(--paper); }
+  h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.02; }
+  .role { margin-top: 10px; font-size: 1.1rem; color: var(--accent-text); font-weight: 500; }
+  .contact { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: .95rem; color: var(--muted); }
+  .contact a { color: inherit; text-decoration: none; }
+  .contact a:hover { color: var(--accent-text); }
+  .contact span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 9px; vertical-align: middle; }
+
+  .body { padding: 8px 48px 44px; }
+  section { padding-top: 26px; margin-top: 26px; border-top: 1px solid var(--line); }
+  section:first-child { border-top: 0; margin-top: 0; }
+  h2 { font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-text); font-weight: 600; margin-bottom: 14px; }
+  p, li { font-size: 1rem; }
+  p { color: var(--fg); max-width: 68ch; }
+  ul { padding-left: 0; list-style: none; display: grid; gap: 9px; }
+  ul.bul li { position: relative; padding-left: 20px; }
+  ul.bul li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+  .item-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; margin-bottom: 8px; }
+  .item-head h3 { font-size: 1.1rem; font-weight: 600; }
+  .when { font-size: .9rem; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { background: var(--chip); border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; font-size: .92rem; }
+  .note { margin-top: 12px; font-size: .92rem; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .top { padding: 32px 22px 24px; flex-direction: column-reverse; align-items: flex-start; gap: 20px; } .photo { width: 112px; height: 112px; }
+    .body { padding: 4px 22px 32px; }
+    .sheet { margin: 14px 10px 32px; border-radius: 16px; } .bar { padding: 14px 10px 0; }
+  }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    :root, [data-theme] { --bg: #fff; --paper: #fff; --fg: #17181c; --muted: #4b5260; --line: rgba(0,0,0,.14); --accent: #f59e0b; --accent-text: #b45309; --chip: rgba(245,158,11,.14); }
+    body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .bar { display: none; }
+    .sheet { margin: 0; border: 0; border-radius: 0; box-shadow: none; max-width: none; }
+    .top { padding: 0 0 18px; } .body { padding: 0; }
+    section { break-inside: avoid; padding-top: 14px; margin-top: 14px; }
+    p, li { font-size: .92rem; } h2 { margin-bottom: 8px; } ul { gap: 5px; }
+    .top { border-top-width: 4px; padding-top: 20px; } .photo { width: 112px; height: 112px; } h1 { font-size: 2.6rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <a href="/">&larr; Portfolio</a>
+    <div class="actions">
+      <button id="theme" type="button" aria-label="Switch between dark and light theme">Light mode</button>
+      <button class="primary" type="button" onclick="window.print()">Download PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="top">
+      <div class="who">
+        <h1>Shuja Ur Rehman</h1>
+        <p class="role">Frontend Web Developer &middot; React.js, Tailwind CSS</p>
+        <div class="contact">
+          <a href="mailto:shshuja23@gmail.com"><span>shshuja23@gmail.com</span></a>
+          <a href="tel:+923334815000"><span>0333 4815000</span></a>
+          <a href="https://github.com/shshuja23-star" target="_blank" rel="noreferrer"><span>github.com/shshuja23-star</span></a>
+        </div>
+      </div>
+      <img class="photo" src="/shuja.jpg" width="150" height="150" alt="Portrait of Shuja Ur Rehman" />
+    </header>
+
+    <div class="body">
+      <section>
+        <h2>Summary</h2>
+        <p>Frontend web developer who builds responsive, accessible interfaces with HTML, CSS, JavaScript and React. I have shipped a production-ready calculator app with light/dark mode and support for both Indian and Western digit grouping, with a focus on clean UI/UX and mobile-first design.</p>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <div class="item-head">
+          <h3>Frontend Web Developer</h3>
+          <span class="when">3&ndash;4 years of hands-on practice</span>
+        </div>
+        <ul class="bul">
+          <li>Studying at <strong>Aptech</strong> since 2021: HTML, CSS and JavaScript, plus backend basics with PHP and SQL.</li>
+          <li>Went beyond the course with modern tools: <strong>React JS</strong> with React Router, <strong>Tailwind CSS</strong> and <strong>TypeScript (JSX/TSX)</strong>.</li>
+          <li>Build and publish personal projects to practise component-based UI, routing and responsive layouts.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <ul class="chips">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>React JS</li><li>React Router</li><li>Tailwind CSS</li><li>TypeScript (JSX/TSX)</li>
+        </ul>
+        <p class="note">Also familiar with: PHP and SQL (learned at Aptech).</p>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        <div class="item-head">
+          <h3>Calculator Web App</h3>
+          <span class="when">HTML &middot; CSS &middot; Vanilla JavaScript</span>
+        </div>
+        <ul class="bul">
+          <li>Built a fully responsive calculator with a light/dark mode toggle.</li>
+          <li>Added internationalization for Indian and Western numeral systems.</li>
+          <li>Implemented custom event handling and state management in vanilla JavaScript.</li>
+          <li>Focused on accessible, pixel-perfect UI/UX and cross-browser compatibility.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="item-head">
+          <h3>Aptech</h3>
+          <span class="when">2021 &ndash; present</span>
+        </div>
+        <p>Web development: HTML, CSS, JavaScript, PHP and SQL.</p>
+      </section>
+    </div>
+  </main>
+
+<script>
+  var btn = document.getElementById("theme");
+  function label() { btn.textContent = document.documentElement.dataset.theme === "dark" ? "Light mode" : "Dark mode"; }
+  label();
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("resume-theme", next); } catch (e) {}
+    label();
+  });
+</script>
+</body>
+</html>
