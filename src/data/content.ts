@@ -63,6 +63,8 @@ export const skills = [
   { name: "React JS", note: "Components and React Router" },
   { name: "Tailwind CSS", note: "Fast, consistent styling" },
   { name: "TypeScript", note: "Typed JSX / TSX components" },
+  { name: "Three.js", note: "3D scenes with React Three Fiber" },
+  { name: "GSAP ScrollTrigger", note: "Smooth scroll-driven animation" },
 ];
 
 export const services = {
