@@ -58,7 +58,7 @@ export const profile = {
 
 export const skills = [
   { name: "HTML", note: "Semantic, accessible markup" },
-  { name: "CSS", note: "Modern layouts and animation" },
+  { name: "CSS", note: "Styling, layouts and responsive design" },
   { name: "JavaScript", note: "Interactive, dynamic interfaces" },
   { name: "React JS", note: "Components and React Router" },
   { name: "Tailwind CSS", note: "Fast, consistent styling" },

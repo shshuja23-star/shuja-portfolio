@@ -321,7 +321,12 @@ export function Contact() {
 
     const subject = encodeURIComponent(`Portfolio message from ${data.name}`);
     const body = encodeURIComponent(`${data.message}\n\n- ${data.name} (${data.email})`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    // Open a ready-to-send Gmail draft in a new tab (works without a desktop mail app).
+    // If the browser blocks the popup, fall back to the visitor's default mail app.
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${subject}&body=${body}`;
+    const win = window.open(gmail, "_blank");
+    if (win) win.opener = null;
+    else window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
     setStatus("sent");
   };
 
@@ -369,7 +374,7 @@ export function Contact() {
                 {status === "sending" ? "Sending..." : "Send message"}
               </button>
               <p role="status" className="text-sm text-muted">
-                {status === "sent" && (profile.formEndpoint ? "Thanks! Your message was sent." : "Opening your email app...")}
+                {status === "sent" && (profile.formEndpoint ? "Thanks! Your message was sent." : "Opening a Gmail draft in a new tab. If it doesn't open, email me directly.")}
                 {status === "error" && "Something went wrong. Please email me directly."}
               </p>
             </div>
