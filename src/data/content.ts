@@ -49,8 +49,8 @@ export const profile = {
   github: "https://github.com/shshuja23-star",
   linkedin: "https://www.linkedin.com/in/shuja-sherdil-57b235242/",
   youtube: "https://www.youtube.com/@CB-CraftedBytes25",
-  // Your resume PDF is /public/resume.pdf (the web version is at /resume.html).
-  resume: "/resume.pdf",
+  // Visitors view your resume on the web page /resume.html (no download button).
+  resume: "/resume.html",
   // TODO (optional): paste a Formspree / Getform endpoint URL to send messages straight to your inbox.
   // Leave empty and the form opens the visitor's email app instead.
   formEndpoint: "",
